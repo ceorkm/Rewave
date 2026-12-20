@@ -89,12 +89,12 @@ source .venv/bin/activate
 pip install -r requirements.txt
 
 # Optional (macOS Apple Silicon): compile native Swift helpers
-swiftc -O -parse-as-library -target arm64-apple-macos13.0 src/ocr_mac.swift -o src/rewave-ocr
+swiftc -O -parse-as-library -target arm64-apple-macos13.0 src/native/ocr_mac.swift -o src/rewave-ocr
 swiftc -O -emit-library -parse-as-library -target arm64-apple-macos13.0 \
   -Xlinker -install_name -Xlinker @rpath/librewave_nowplaying.dylib \
-  src/mac_nowplaying.swift -o src/librewave_nowplaying.dylib
+  src/native/mac_nowplaying.swift -o src/librewave_nowplaying.dylib
 # macOS 26+ SDK only:
-swiftc -O -parse-as-library -target arm64-apple-macos26.0 src/transcribe_mac.swift -o src/rewave-transcribe
+swiftc -O -parse-as-library -target arm64-apple-macos26.0 src/native/transcribe_mac.swift -o src/rewave-transcribe
 
 python3 src/rewave.py
 ```
@@ -127,24 +127,27 @@ export REWAVE_NOTARY_PROFILE="your-notarytool-keychain-profile"
 Rewave/
 ├── src/
 │   ├── rewave.py              # Main entry point, Desk export engine, Qt app lifecycle
-│   ├── Main.qml               # Primary UI stage, controls, Crop, PiP, Recents, menus
-│   ├── *.qml                  # Modular frosted-glass panels (Equalizer, RangePanel, Capture, etc.)
 │   ├── boost.py               # Real-time 0–300% Accelerate vDSP soft-limited volume boost
 │   ├── studio.py              # Settings, favourites, bookmarks, recents & async thumbnails
+│   ├── artwork.py             # Universal embedded & sidecar album cover art extraction
 │   ├── tools_bin.py           # Bundled-first binary resolver for ffmpeg/ffprobe
 │   ├── macwindow.py           # Cocoa frameless titlebar, cross-Space PiP, IOKit keep-awake
 │   ├── macnative.py           # MediaPlayer Now Playing bridge, window geometry, clipboard frame
-│   ├── transcribe_mac.swift   # Native macOS 26+ Apple SpeechAnalyzer offline transcriber
-│   ├── ocr_mac.swift          # Native macOS 13+ Apple Vision OCR helper
-│   ├── mac_nowplaying.swift   # Native macOS 13+ MediaPlayer / hardware media keys library
-│   ├── *.frag / *.frag.qsb    # Custom Qt 6 shaders (glass, RGB difference, tools)
-│   └── pycdlib/               # Vendored ISO 9660/UDF reader (LGPL-2.1)
+│   ├── *.py                   # Focused backend modules (EQ, capture, join, mix, captions, etc.)
+│   ├── qml/
+│   │   ├── Main.qml           # Primary UI stage, controls, Crop, PiP, Recents, menus
+│   │   ├── *.qml              # Modular frosted-glass panels (Equalizer, RangePanel, Capture, etc.)
+│   │   └── *.frag / *.qsb     # Custom Qt 6 shaders (glass, RGB difference, tools)
+│   └── native/
+│       ├── transcribe_mac.swift   # Native macOS 26+ Apple SpeechAnalyzer offline transcriber
+│       ├── ocr_mac.swift          # Native macOS 13+ Apple Vision OCR helper
+│       └── mac_nowplaying.swift   # Native macOS 13+ MediaPlayer / hardware media keys library
 ├── scripts/
 │   └── fetch-ffmpeg.sh        # Fetches static arm64 ffmpeg/ffprobe for standalone macOS builds
 ├── docs/
 │   ├── screenshots/           # Current UI screenshots
 │   ├── Study-licenses.txt     # Bundled third-party notices for study card export
-│   └── pycdlib-LICENSE.txt    # LGPL-2.1 license for vendored pycdlib
+│   └── pycdlib-LICENSE.txt    # LGPL-2.1 license notice for pycdlib
 ├── build.sh                   # macOS PyInstaller + codesign + notarytool + DMG build script
 ├── Rewave.spec                # PyInstaller bundle & Info.plist (UTI / Finder Open With) spec
 ├── entitlements.plist         # macOS Hardened Runtime entitlements
@@ -172,4 +175,4 @@ Third-party components and licenses:
 - **FFmpeg / FFprobe** — LGPL v2.1+ / GPL v3 (when bundling GPL static builds via `scripts/fetch-ffmpeg.sh`)
 - **Mutagen** — GPL v2+
 - **genanki** — MIT (see [docs/Study-licenses.txt](docs/Study-licenses.txt))
-- **pycdlib** — LGPL v2.1 (see [docs/pycdlib-LICENSE.txt](docs/pycdlib-LICENSE.txt) and [src/pycdlib/COPYING](src/pycdlib/COPYING))
+- **pycdlib** — LGPL v2.1 (see [docs/pycdlib-LICENSE.txt](docs/pycdlib-LICENSE.txt))

@@ -1850,7 +1850,10 @@ for key, value in dict(
     windowView=view,
 ).items():
     view.rootContext().setContextProperty(key, value)
-view.setSource(QUrl.fromLocalFile(str(ROOT / "Main.qml")))
+qml_main = ROOT / "qml" / "Main.qml"
+if not qml_main.is_file():
+    qml_main = ROOT / "Main.qml"
+view.setSource(QUrl.fromLocalFile(str(qml_main)))
 root = view.rootObject()
 if not root:
     sys.exit(2)

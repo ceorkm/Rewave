@@ -13,7 +13,7 @@ if sys.platform=='darwin':
         p=src/rel
         if p.is_file():
             mac_bins.append((str(p),dest))
-a=Analysis([str(src/'rewave.py')],binaries=mac_bins,hiddenimports=['tools_bin','macnative'],datas=[(str(src.parent/'docs'/'Study-licenses.txt'),'.'),(str(src/'pycdlib'/'COPYING'),'pycdlib')]+[(str(src/f),'.') for f in ('Main.qml','StudyPanel.qml','CaptionStyle.qml','RangePanel.qml','JoinPanel.qml','ShortcutPanel.qml','PairZoom.qml','PanelSurface.qml','Segments.qml','GlassSelector.qml','glass.frag.qsb','difference.frag.qsb','tools.frag.qsb','CollectionPanel.qml','Markers.qml','Continuous.qml','Lookup.qml','Looks.qml','Sharing.qml','Capture.qml','MixPanel.qml','TrackPanel.qml','Favourites.qml','Podcasts.qml','Streams.qml','Sources.qml','CaptionExport.qml','FileInfo.qml','Loudness.qml','CueEditor.qml','MatchPanel.qml','Equalizer.qml','Btn.qml')])
+a=Analysis([str(src/'rewave.py')],binaries=mac_bins,hiddenimports=['tools_bin','macnative','pycdlib'],datas=[(str(src.parent/'docs'/'Study-licenses.txt'),'.'),(str(src.parent/'docs'/'pycdlib-LICENSE.txt'),'pycdlib')]+[(str(src/'qml'/f),'qml') for f in ('Main.qml','StudyPanel.qml','CaptionStyle.qml','RangePanel.qml','JoinPanel.qml','ShortcutPanel.qml','PairZoom.qml','PanelSurface.qml','Segments.qml','GlassSelector.qml','glass.frag.qsb','difference.frag.qsb','tools.frag.qsb','CollectionPanel.qml','Markers.qml','Continuous.qml','Lookup.qml','Looks.qml','Sharing.qml','Capture.qml','MixPanel.qml','TrackPanel.qml','Favourites.qml','Podcasts.qml','Streams.qml','Sources.qml','CaptionExport.qml','FileInfo.qml','Loudness.qml','CueEditor.qml','MatchPanel.qml','Equalizer.qml','Btn.qml')])
 # Keep QML controls, effects and shapes. Skip unrelated Qt development modules.
 def needed(row):
     name=row[0]

@@ -37,33 +37,33 @@ done
 mkdir -p "$dest"
 
 # Build or refresh the native macOS 26+ SpeechAnalyzer helper when a macOS 26+ SDK is available.
-if [[ -f "$PWD/src/transcribe_mac.swift" ]] && command -v swiftc >/dev/null 2>&1; then
-  if [[ ! -x "$PWD/src/rewave-transcribe" || "$PWD/src/transcribe_mac.swift" -nt "$PWD/src/rewave-transcribe" ]]; then
+if [[ -f "$PWD/src/native/transcribe_mac.swift" ]] && command -v swiftc >/dev/null 2>&1; then
+  if [[ ! -x "$PWD/src/rewave-transcribe" || "$PWD/src/native/transcribe_mac.swift" -nt "$PWD/src/rewave-transcribe" ]]; then
     sdk_ver="$(xcrun --show-sdk-version 2>/dev/null || echo 0)"
     if [[ "${sdk_ver%%.*}" -ge 26 ]] 2>/dev/null; then
       echo "Compiling src/rewave-transcribe..."
       swiftc -O -parse-as-library -target arm64-apple-macos26.0 \
-        "$PWD/src/transcribe_mac.swift" -o "$PWD/src/rewave-transcribe"
+        "$PWD/src/native/transcribe_mac.swift" -o "$PWD/src/rewave-transcribe"
     fi
   fi
 fi
 
 # Build or refresh the native macOS 13+ Vision OCR helper when available.
-if [[ -f "$PWD/src/ocr_mac.swift" ]] && command -v swiftc >/dev/null 2>&1; then
-  if [[ ! -x "$PWD/src/rewave-ocr" || "$PWD/src/ocr_mac.swift" -nt "$PWD/src/rewave-ocr" ]]; then
+if [[ -f "$PWD/src/native/ocr_mac.swift" ]] && command -v swiftc >/dev/null 2>&1; then
+  if [[ ! -x "$PWD/src/rewave-ocr" || "$PWD/src/native/ocr_mac.swift" -nt "$PWD/src/rewave-ocr" ]]; then
     echo "Compiling src/rewave-ocr..."
     swiftc -O -parse-as-library -target arm64-apple-macos13.0 \
-      "$PWD/src/ocr_mac.swift" -o "$PWD/src/rewave-ocr"
+      "$PWD/src/native/ocr_mac.swift" -o "$PWD/src/rewave-ocr"
   fi
 fi
 
 # Build or refresh the native macOS 13+ MediaPlayer Now Playing library when available.
-if [[ -f "$PWD/src/mac_nowplaying.swift" ]] && command -v swiftc >/dev/null 2>&1; then
-  if [[ ! -f "$PWD/src/librewave_nowplaying.dylib" || "$PWD/src/mac_nowplaying.swift" -nt "$PWD/src/librewave_nowplaying.dylib" ]]; then
+if [[ -f "$PWD/src/native/mac_nowplaying.swift" ]] && command -v swiftc >/dev/null 2>&1; then
+  if [[ ! -f "$PWD/src/librewave_nowplaying.dylib" || "$PWD/src/native/mac_nowplaying.swift" -nt "$PWD/src/librewave_nowplaying.dylib" ]]; then
     echo "Compiling src/librewave_nowplaying.dylib..."
     swiftc -O -emit-library -parse-as-library -target arm64-apple-macos13.0 \
       -Xlinker -install_name -Xlinker @rpath/librewave_nowplaying.dylib \
-      "$PWD/src/mac_nowplaying.swift" -o "$PWD/src/librewave_nowplaying.dylib"
+      "$PWD/src/native/mac_nowplaying.swift" -o "$PWD/src/librewave_nowplaying.dylib"
   fi
 fi
 
