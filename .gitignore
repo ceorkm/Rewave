@@ -1,0 +1,28 @@
+# Build & packaging outputs
+Rewave.app/
+Rewave.dmg
+build/
+dist/
+*.spec.bak
+
+# Compiled macOS native helpers & bundled static media tools
+src/bin/
+src/rewave-transcribe
+src/rewave-ocr
+src/librewave_nowplaying.dylib
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# macOS & editor clutter
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*.swo
+.vscode/
+.idea/
